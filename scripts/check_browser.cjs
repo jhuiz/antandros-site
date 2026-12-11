@@ -308,7 +308,7 @@ async function captureArticleSeven(page, directory, width, suffix = '') {
         assert(!/\b(?:noindex|nofollow|none)\b/i.test(await page.locator('meta[name="robots"]').getAttribute('content')), `Not indexable: ${route}`);
         const articlePage = route.startsWith('/articles/');
         const valveLinkLabel = articlePage ? 'Fluid controls' : 'Valve development';
-        assert.equal(await page.locator('.site-nav a:visible').count(), articlePage ? 5 : 4, `Hidden navigation at ${width}: ${route}`);
+        assert.equal(await page.locator('.site-nav a:visible').count(), 4, `Hidden navigation at ${width}: ${route}`);
         assert.equal(await page.getByRole('navigation').getByRole('link', { name: valveLinkLabel }).getAttribute('href'), '/fluid-controls.html');
         if (route === '/') {
           assert.equal(await page.locator('h1').textContent(), 'Valves and fluid controls for spacecraft');

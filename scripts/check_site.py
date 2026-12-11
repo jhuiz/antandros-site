@@ -139,7 +139,7 @@ for name in primary:
     assert page.metadata["og:image"] == [f"https://aeternasidera.com/assets/{card}.png"], f"{name}: incorrect social preview"
     assert "main" in page.ids, f"{name}: skip-link target missing"
     assert "/fluid-controls.html" in page.links, f"{name}: valve development link missing"
-    assert ("/propulsion.html" in page.links) == article_page, f"{name}: unexpected navigation for this page"
+    assert "/propulsion.html" not in page.links, f"{name}: retired propulsion link"
     assert "/#program" not in page.links, f"{name}: obsolete propulsion navigation"
     assert "/assets/favicon.svg?v=aeterna-mark-1" in page.links, f"{name}: current favicon link missing"
 
