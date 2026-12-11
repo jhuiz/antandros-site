@@ -30,7 +30,7 @@ const assets = path.resolve(__dirname, '..', 'assets');
   // SVG keeps a relative reference so opening it in a browser also works.
   const mark = await fs.readFile(path.join(assets, 'aeterna-sidera-mark.png'));
   const markReference = 'href="aeterna-sidera-mark.png"';
-  for (const name of ['og-valves', 'og-card']) {
+  for (const name of ['og-valves', 'og-card', 'og-mission-to-hardware']) {
     const sourceSvg = await fs.readFile(path.join(assets, `${name}.svg`), 'utf8');
     if (!sourceSvg.includes(markReference)) throw new Error(`${name} is missing the approved mark reference`);
     const inlineSvg = sourceSvg.replace(markReference, `href="data:image/png;base64,${mark.toString('base64')}"`);

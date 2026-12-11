@@ -135,7 +135,7 @@ for name in primary:
     for key in ["description", "og:title", "og:description", "og:image", "og:image:alt"]:
         assert len(page.metadata.get(key, [])) == 1 and page.metadata[key][0], f"{name}: missing or duplicate {key}"
     article_page = name.startswith("articles/")
-    card = "og-card.png?v=mission-to-hardware" if article_page else "og-valves.png"
+    card = "og-mission-to-hardware.png" if article_page else "og-valves.png"
     for key in ("og:image", "twitter:image"):
         assert page.metadata.get(key) == [f"https://aeternasidera.com/assets/{card}"], f"{name}: incorrect {key}"
     if article_page:
