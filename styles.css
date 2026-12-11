@@ -366,6 +366,7 @@ h3 {
   padding-top: 24px;
 }
 
+.overview-item h2,
 .overview-item h3 {
   margin-bottom: 18px;
   font-size: clamp(1.7rem, 3vw, 2.4rem);
