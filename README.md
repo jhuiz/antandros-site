@@ -4,7 +4,7 @@ Public GitHub Pages site for Aeterna Sidera Inc.
 
 ## Current public posture
 
-The site presents Aeterna Sidera’s development of valves and fluid controls for spacecraft. Public product copy describes valve and actuator design and the plan to fabricate, assemble, and bench-test development units in-house. Public pages invite engineers and sourcing teams to share their experience with availability, qualification, and delivery. Keep educational examples distinct from company hardware results.
+The site presents Aeterna Sidera’s development of valves and fluid controls for spacecraft. Public product copy describes valve design, pressure and flow, and plans for in-house fabrication, serialized build records, and acceptance testing. Refer to data sheets, lead times, and production rates as released capabilities only when supported for the configuration and order quantity. Public pages invite engineers and sourcing teams to share their experience with availability, qualification, and delivery. Keep educational examples distinct from company hardware results.
 
 Public copy must not disclose internal tasks, gate criteria, schedules, or unannounced long-term product concepts. It must not disclose or imply a selected detailed architecture, propellant pair, design point, predicted performance, hardware result, funding term, customer commitment, qualification, compliance, or flight authority.
 

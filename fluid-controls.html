@@ -4,11 +4,11 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Spacecraft Valve Development | Aeterna Sidera</title>
-  <meta name="description" content="How Aeterna Sidera designs spacecraft valves and plans to fabricate, assemble, and bench-test them in-house." />
+  <meta name="description" content="Spacecraft valve development at Aeterna Sidera, including pressure and flow specifications, serialized build records, in-house testing, and production planning." />
   <meta name="robots" content="index,follow,max-image-preview:large" />
   <meta name="theme-color" content="#07131f" />
   <meta property="og:title" content="Spacecraft Valve Development | Aeterna Sidera" />
-  <meta property="og:description" content="How Aeterna Sidera designs spacecraft valves and plans to fabricate, assemble, and bench-test them in-house." />
+  <meta property="og:description" content="Spacecraft valve development at Aeterna Sidera, including pressure and flow specifications, serialized build records, in-house testing, and production planning." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Aeterna Sidera Inc." />
   <meta property="og:url" content="https://aeternasidera.com/fluid-controls.html" />
@@ -19,7 +19,7 @@
   <meta property="og:image:alt" content="Aeterna Sidera — valves and fluid controls for spacecraft" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Spacecraft Valve Development | Aeterna Sidera" />
-  <meta name="twitter:description" content="How Aeterna Sidera designs spacecraft valves and plans to fabricate, assemble, and bench-test them in-house." />
+  <meta name="twitter:description" content="Spacecraft valve development at Aeterna Sidera, including pressure and flow specifications, serialized build records, in-house testing, and production planning." />
   <meta name="twitter:image" content="https://aeternasidera.com/assets/og-valves.png" />
   <meta name="twitter:image:alt" content="Aeterna Sidera — valves and fluid controls for spacecraft" />
   <link rel="canonical" href="https://aeternasidera.com/fluid-controls.html" />
@@ -51,37 +51,46 @@
       <div class="shell hero-grid">
         <div class="hero-copy">
           <h1>Spacecraft valve development</h1>
-          <p class="hero-lede">We size the flow path for the required capacity and the solenoid for both opening and sustained operation. On long holds, the power available to an energized coil can govern actuator size.</p>
+          <p class="hero-lede">We develop the valve and its electromagnetic actuator around the fluid, pressure range, flow demand, and duty cycle of the installation.</p>
         </div>
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" id="operating-envelope" aria-labelledby="operating-envelope-title">
       <div class="shell section-grid">
-        <div>
-          <h2>Operating envelope</h2>
-        </div>
+        <h2 id="operating-envelope-title">Operating envelope</h2>
         <div class="section-copy">
-          <p>We evaluate whether the valve can open against the specified pressure differential, how much power it draws to stay open, and how winding temperature affects both. For fail-closed designs, we track motion from power loss until the valve stays seated.</p>
+          <p>For each design, we assess maximum working pressure, the differential at which the valve can open and hold open, and flow versus pressure drop. We evaluate seat leakage and external leakage at stated pressures and fluid temperatures. We also assess opening power, hot holding power, and shutoff time after power loss.</p>
+          <p>When a model is ready for engineering evaluation, we plan to publish a downloadable data sheet and interface drawing with revision identifiers. The data sheet will cover compatible media, working, proof, and burst pressures, mass, electrical requirements, and qualification status. Design targets and measured results will be labeled separately.</p>
         </div>
       </div>
     </section>
 
     <section class="section section-muted" id="fabrication" aria-labelledby="fabrication-title">
       <div class="shell section-grid">
-        <h2 id="fabrication-title">Fabrication and assembly</h2>
+        <h2 id="fabrication-title">Fabrication and traceability</h2>
         <div class="section-copy">
-          <p>We will machine valve bodies and actuator components, wind the coils, and assemble development units in-house. Assembly inspection will cover seat alignment, valve travel, and the gap between the armature and pole. Seat alignment matters for leakage. The pole gap affects how much magnetic force is available at a given current.</p>
+          <p>We will machine bodies and actuator components, wind coils, and assemble valves in-house. Each development valve will have a serial number linking its drawing revision and assembly lot to material heat numbers, component lots, inspection records, and test results.</p>
         </div>
       </div>
     </section>
 
     <section class="section" id="testing" aria-labelledby="testing-title">
       <div class="shell section-grid">
-        <h2 id="testing-title">In-house testing</h2>
+        <h2 id="testing-title">Testing and acceptance records</h2>
         <div class="section-copy">
-          <p>On the bench, we will measure flow against pressure drop, electrical power during opening and hold, and shutoff time after power loss. We will check leakage across the closed seat and through the external pressure boundary before and after cycling.</p>
-          <p>Each test record will identify the assembly, fluid, inlet and outlet pressures, temperature, and cycle count so integrators can compare results with their own operating conditions.</p>
+          <p>Bench testing will measure flow at known inlet and outlet pressures, opening and holding power, shutoff time after power loss, and seat and external leakage before and after cycling.</p>
+          <p>Our planned production documentation includes an acceptance report for each serialized valve and a certificate of conformance against the purchase order. The applicable qualification report will identify the design revision and conditions it covers.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-muted" id="supply" aria-labelledby="supply-title">
+      <div class="shell section-grid">
+        <h2 id="supply-title">Lead times and production quantities</h2>
+        <div class="section-copy">
+          <p>Our manufacturing plan starts with individual engineering units and small qualification lots. For repeat orders, we will size machining, assembly, and acceptance-test capacity to the lot size and delivery schedule.</p>
+          <p>For each quotation, we plan to specify time to first shipment, quantities and dates for subsequent deliveries, and unit price at the requested volume. One-time engineering and qualification costs will be itemized separately.</p>
         </div>
       </div>
     </section>
@@ -90,7 +99,7 @@
       <div class="shell contact-panel">
         <div>
           <h2>Application inquiries</h2>
-          <p>We welcome inquiries from spacecraft engineering and procurement teams about valve requirements, qualification data, and second sourcing.</p>
+          <p>Contact us about pressure and flow requirements, documentation for supplier qualification, or a delivery schedule you need a valve supplier to support.</p>
           <p class="contact-caution">Please do not send classified, export-controlled, proprietary, or procurement-sensitive information.</p>
         </div>
         <div class="contact-actions">
