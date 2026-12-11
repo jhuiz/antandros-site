@@ -28,11 +28,11 @@ const assets = path.resolve(__dirname, '..', 'assets');
 
   // Inline the approved mark for deterministic SVG rasterization. The editable
   // SVG keeps a relative reference so opening it in a browser also works.
-  const sourceSvg = await fs.readFile(path.join(assets, 'og-card.svg'), 'utf8');
+  const sourceSvg = await fs.readFile(path.join(assets, 'og-valves.svg'), 'utf8');
   const mark = await fs.readFile(path.join(assets, 'aeterna-sidera-mark.png'));
   const markReference = 'href="aeterna-sidera-mark.png"';
   if (!sourceSvg.includes(markReference)) throw new Error('Social card is missing the approved mark reference');
   const inlineSvg = sourceSvg.replace(markReference, `href="data:image/png;base64,${mark.toString('base64')}"`);
-  await sharp(Buffer.from(inlineSvg)).png().toFile(path.join(assets, 'og-card.png'));
+  await sharp(Buffer.from(inlineSvg)).png().toFile(path.join(assets, 'og-valves.png'));
   console.log('Social card regenerated with the approved Aeterna mark');
 })().catch(error => { console.error(error); process.exitCode = 1; });

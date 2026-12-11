@@ -306,8 +306,10 @@ async function captureArticleSeven(page, directory, width, suffix = '') {
         assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), canonical);
         assert.equal(await page.locator('meta[property="og:url"]').getAttribute('content'), canonical);
         assert(!/\b(?:noindex|nofollow|none)\b/i.test(await page.locator('meta[name="robots"]').getAttribute('content')), `Not indexable: ${route}`);
-        assert.equal(await page.locator('.site-nav a:visible').count(), 4, `Hidden navigation at ${width}: ${route}`);
-        assert.equal(await page.getByRole('navigation').getByRole('link', { name: 'Valve development' }).getAttribute('href'), '/fluid-controls.html');
+        const articlePage = route.startsWith('/articles/');
+        const valveLinkLabel = articlePage ? 'Fluid controls' : 'Valve development';
+        assert.equal(await page.locator('.site-nav a:visible').count(), articlePage ? 5 : 4, `Hidden navigation at ${width}: ${route}`);
+        assert.equal(await page.getByRole('navigation').getByRole('link', { name: valveLinkLabel }).getAttribute('href'), '/fluid-controls.html');
         if (route === '/') {
           assert.equal(await page.locator('h1').textContent(), 'Valves and fluid controls for spacecraft');
           const portrait = page.locator('.founder-portrait img');
@@ -324,7 +326,7 @@ async function captureArticleSeven(page, directory, width, suffix = '') {
         if (route === '/articles/') {
           assert.equal(await page.locator('.article-teaser').count(), articleRoutes.length);
           for (const publishedRoute of articleRoutes) {
-            const link = page.locator(`.article-teaser h3 a[href="${publishedRoute}"]`);
+            const link = page.locator(`.article-teaser h2 a[href="${publishedRoute}"]`);
             assert.equal(await link.count(), 1);
             assert(await link.isVisible());
           }

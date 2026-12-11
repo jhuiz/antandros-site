@@ -134,10 +134,12 @@ for name in primary:
     assert page.metadata.get("og:type") == ["article" if name in articles else "website"], f"{name}: incorrect Open Graph type"
     for key in ["description", "og:title", "og:description", "og:image", "og:image:alt"]:
         assert len(page.metadata.get(key, [])) == 1 and page.metadata[key][0], f"{name}: missing or duplicate {key}"
-    assert page.metadata["og:image"] == ["https://aeternasidera.com/assets/og-card.png"], f"{name}: incorrect social preview"
+    article_page = name.startswith("articles/")
+    card = "og-card" if article_page else "og-valves"
+    assert page.metadata["og:image"] == [f"https://aeternasidera.com/assets/{card}.png"], f"{name}: incorrect social preview"
     assert "main" in page.ids, f"{name}: skip-link target missing"
     assert "/fluid-controls.html" in page.links, f"{name}: valve development link missing"
-    assert "/propulsion.html" not in page.links, f"{name}: retired program link"
+    assert ("/propulsion.html" in page.links) == article_page, f"{name}: unexpected navigation for this page"
     assert "/#program" not in page.links, f"{name}: obsolete propulsion navigation"
     assert "/assets/favicon.svg?v=aeterna-mark-1" in page.links, f"{name}: current favicon link missing"
 
@@ -151,7 +153,7 @@ assert any(tag == "meta" and attrs.get("http-equiv") == "refresh" and attrs.get(
 
 index_cards = pages[(ROOT / "articles/index.html").resolve()].article_cards
 assert len(index_cards) == len(articles), "article index card count differs from published articles"
-assert [card["links"][0] for card in index_cards[:2]] == ["/" + name for name in articles[5:]], "featured articles out of order"
+assert [card["links"][0] for card in index_cards] == ["/" + name for name in articles], "published article order changed"
 for name in articles:
     article = pages[(ROOT / name).resolve()]
     metadata = [item for item in article.scripts if item.get("@type") == "Article"]
