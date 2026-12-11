@@ -27,6 +27,8 @@
   <link rel="icon" href="/assets/favicon.png?v=aeterna-mark-1" type="image/png" sizes="256x256" />
   <link rel="apple-touch-icon" href="/assets/favicon.png?v=aeterna-mark-1" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="assets/solenoid-motion.css" />
+  <script src="assets/solenoid-motion.js" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -64,14 +66,33 @@
 
   <main id="main">
     <section class="home-intro" aria-labelledby="home-title">
-      <div class="shell">
-        <div class="home-intro-main">
-          <h1 id="home-title">Solenoid valves <span>for spacecraft</span></h1>
-          <div class="home-intro-details">
-            <p>Aeterna designs direct-acting valves for gas and liquid systems, with in-house fabrication, assembly, and testing for every unit.</p>
-            <a class="engineering-link" href="mailto:hello@aeternasidera.com?subject=Spacecraft%20valve%20inquiry">Contact engineering <span aria-hidden="true">↗</span></a>
+      <div class="field-stage">
+        <div role="img" aria-label="Illustrative solenoid valve cycle. Coil current draws the armature toward the fixed pole, narrowing the gap and lifting the attached poppet from its seat. The spring reseats the poppet after cutoff.">
+          <picture>
+            <source media="(max-width: 599px)" srcset="assets/solenoid-mobile.webp" />
+            <source media="(max-width: 899px)" srcset="assets/solenoid-tablet.webp" />
+            <img class="field-poster" src="assets/solenoid-still.webp" alt="" />
+          </picture>
+          <canvas class="field-canvas" aria-hidden="true"></canvas>
+        </div>
+        <div class="shell">
+          <div class="home-intro-main">
+            <h1 id="home-title">Solenoid valves <span>for spacecraft</span></h1>
+            <div class="home-intro-details">
+              <p>Aeterna designs direct-acting valves for gas and liquid systems, with in-house fabrication, assembly, and testing for every unit.</p>
+              <a class="engineering-link" href="mailto:hello@aeternasidera.com?subject=Spacecraft%20valve%20inquiry">Contact engineering <span aria-hidden="true">↗</span></a>
+            </div>
           </div>
         </div>
+        <div class="motion-controls" hidden>
+          <div class="field-meter">
+            <div class="meter-label">Coil current <span class="phase"></span></div>
+            <canvas class="current-trace" width="104" height="28" aria-hidden="true"></canvas>
+          </div>
+          <button class="motion-control" type="button">Pause motion</button>
+        </div>
+      </div>
+      <div class="shell">
         <section class="home-strategy" id="standard-configurations" aria-labelledby="standard-configurations-title">
           <h2 id="standard-configurations-title">Standard valve configurations</h2>
           <p>Our valves use common spacecraft interfaces to reduce custom engineering costs and shorten lead times.</p>
