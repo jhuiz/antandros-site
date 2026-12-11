@@ -7,7 +7,6 @@ const assets = path.resolve(__dirname, '..', 'assets');
 
 (async () => {
   const images = [
-    { name: 'orbital-operations-concept', quality: 86 },
     { name: 'jesus-huizar-portrait', width: 560, quality: 90 },
   ];
   let originalBytes = 0;

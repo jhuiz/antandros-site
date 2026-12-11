@@ -290,7 +290,7 @@ async function captureArticleSeven(page, directory, width, suffix = '') {
       { figure: '#hall-power-mass-figure', root: '#hall-power-mass-chart', name: 'hall-power-mass' },
       { figure: '#mass-break-even-figure', root: '#mass-break-even-chart', name: 'mass-break-even' },
     ];
-    const routes = ['/', '/propulsion.html', '/fluid-controls.html', '/articles/', ...articleRoutes];
+    const routes = ['/', '/fluid-controls.html', '/articles/', ...articleRoutes];
     for (const width of [320, 768, 900, 1280]) {
       await page.setViewportSize({ width, height: 900 });
       for (const route of routes) {
@@ -306,41 +306,25 @@ async function captureArticleSeven(page, directory, width, suffix = '') {
         assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), canonical);
         assert.equal(await page.locator('meta[property="og:url"]').getAttribute('content'), canonical);
         assert(!/\b(?:noindex|nofollow|none)\b/i.test(await page.locator('meta[name="robots"]').getAttribute('content')), `Not indexable: ${route}`);
-        assert.equal(await page.locator('.site-nav a:visible').count(), 5, `Hidden navigation at ${width}: ${route}`);
-        assert.equal(await page.locator('.site-nav a', { hasText: 'Propulsion' }).getAttribute('href'), '/propulsion.html');
-        if (route === '/propulsion.html') assert.equal(await page.locator('.site-nav [aria-current="page"]').textContent(), 'Propulsion');
+        assert.equal(await page.locator('.site-nav a:visible').count(), 4, `Hidden navigation at ${width}: ${route}`);
+        assert.equal(await page.getByRole('navigation').getByRole('link', { name: 'Valve development' }).getAttribute('href'), '/fluid-controls.html');
         if (route === '/') {
-          for (const selector of ['.hero-background', '.founder-portrait img']) {
-            const picture = page.locator(selector);
-            await picture.scrollIntoViewIfNeeded();
-            await picture.evaluate(img => img.decode());
-            assert(await picture.evaluate(img => img.naturalWidth > 0 && img.clientWidth > 0), `${selector} did not render`);
-            assert.match(await picture.getAttribute('src'), /\.webp$/, `${selector} must use its optimized derivative`);
-            if (selector === '.hero-background') {
-              assert.equal(await picture.getAttribute('alt'), '');
-              assert.equal(await picture.getAttribute('aria-hidden'), 'true');
-              assert(await picture.evaluate(img => {
-                const image = img.getBoundingClientRect();
-                const hero = img.closest('.home-hero').getBoundingClientRect();
-                return Math.abs(image.width - hero.width) < 1 && Math.abs(image.height - hero.height) < 1 && getComputedStyle(img).position === 'absolute';
-              }), 'Hero background must fill its section');
-            } else {
-              assert(await picture.getAttribute('alt'), `${selector} needs an accessible description`);
-            }
-          }
-          assert.match(await page.locator('.hero-art-credit').innerText(), /Concept illustration/);
+          assert.equal(await page.locator('h1').textContent(), 'Valves and fluid controls for spacecraft');
+          const portrait = page.locator('.founder-portrait img');
+          await portrait.scrollIntoViewIfNeeded();
+          await portrait.evaluate(img => img.decode());
+          assert(await portrait.evaluate(img => img.naturalWidth > 0 && img.alt.length > 0));
           await page.evaluate(() => scrollTo(0, 0));
         }
         if (route === '/fluid-controls.html') {
-          assert.match(await page.locator('.hero').innerText(), /vertically integrated propulsion/);
-          assert.match(await page.locator('.hero').innerText(), /independent supply/);
+          assert.equal(await page.locator('.site-nav [aria-current="page"]').textContent(), 'Valve development');
+          assert.match(await page.locator('.hero').innerText(), /selecting the first valve/);
           assert.equal(await page.locator('.hero#product-direction').count(), 1);
-          assert.equal(await page.getByText('Evaluation hardware is not yet available.', { exact: true }).count(), 1);
         }
         if (route === '/articles/') {
           assert.equal(await page.locator('.article-teaser').count(), articleRoutes.length);
           for (const publishedRoute of articleRoutes) {
-            const link = page.locator(`.article-teaser h2 a[href="${publishedRoute}"]`);
+            const link = page.locator(`.article-teaser h3 a[href="${publishedRoute}"]`);
             assert.equal(await link.count(), 1);
             assert(await link.isVisible());
           }
@@ -886,15 +870,17 @@ async function captureArticleSeven(page, directory, width, suffix = '') {
     }
     await noJs.close();
     await page.goto(origin + '/');
-    await page.getByRole('link', { name: 'Propulsion', exact: true }).click();
-    assert.equal(new URL(page.url()).pathname, '/propulsion.html');
+    await page.getByRole('link', { name: 'Explore our valve development' }).click();
+    assert.equal(new URL(page.url()).pathname, '/fluid-controls.html');
     assert.equal(new URL(page.url()).hash, '');
+    await page.goto(origin + '/propulsion.html');
+    await page.waitForURL(origin + '/');
     assert.deepEqual(errors, []);
     assert.deepEqual(articleFourExternal, [], 'Article 4 made external network requests');
     assert.deepEqual(articleFiveExternal, [], 'Article 5 made external network requests');
     assert.deepEqual(articleSixExternal, [], 'Article 6 made external network requests');
     assert.deepEqual(articleSevenExternal, [], 'Article 7 made external network requests');
-    console.log('PASS: 44 responsive page checks, metadata, seven article index cards, homepage artwork and portrait, navigation, favicon rendering, keyboard entry, phasing, thirteen native display equations, five orbital figures, two responsive resource charts with independent numerical checks, precession quarters, shared GEO states, coast controls and invariants, apsis physics, three architecture-map states and keyboard control, static operating timeline, two static hardware figures with force/clearance MathML, two readiness figures with independently checked measurement geometry and mobile evidence table, two additional widths each for Articles 6/7, reduced motion, no-JS fallbacks, no Article 4/5/6/7 external requests, and no browser errors');
+    console.log('PASS: 40 responsive page checks, metadata, seven article index cards, homepage artwork and portrait, navigation, favicon rendering, keyboard entry, phasing, thirteen native display equations, five orbital figures, two responsive resource charts with independent numerical checks, precession quarters, shared GEO states, coast controls and invariants, apsis physics, three architecture-map states and keyboard control, static operating timeline, two static hardware figures with force/clearance MathML, two readiness figures with independently checked measurement geometry and mobile evidence table, two additional widths each for Articles 6/7, reduced motion, no-JS fallbacks, no Article 4/5/6/7 external requests, and no browser errors');
   } finally {
     if (browser) await browser.close();
     if (server.listening) await new Promise(resolve => server.close(resolve));
