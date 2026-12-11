@@ -12,7 +12,7 @@ Public copy must not disclose internal tasks, gate criteria, schedules, or unann
 
 - `index.html` — concise company purpose, program links, founder background, and contact
 - `propulsion.html` — retired address redirecting to the homepage
-- `fluid-controls.html` — design approach, operating envelope, fabrication and assembly plans, in-house test plans, and email contact
+- `fluid-controls.html` — design approach, fabrication and assembly plans, in-house test plans, and email contact
 - `articles/index.html` — technical series index
 - `articles/why-spacecraft-need-maneuverability.html` — Article 1 with sources and original phasing illustration
 - `articles/why-orbits-change.html` — Article 2 with public sources, an orbital reference frame, Sun-synchronous precession and GEO longitude illustrations

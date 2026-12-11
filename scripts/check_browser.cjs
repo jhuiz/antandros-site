@@ -319,7 +319,7 @@ async function captureArticleSeven(page, directory, width, suffix = '') {
         }
         if (route === '/fluid-controls.html') {
           assert.equal(await page.locator('.site-nav [aria-current="page"]').textContent(), 'Valves');
-          assert.equal(await page.getByRole('heading', { name: 'Operating envelope', exact: true }).count(), 1);
+          assert.equal(await page.getByRole('heading', { name: 'Operating envelope', exact: true }).count(), 0);
           assert.equal(await page.locator('.hero#product-direction').count(), 1);
         }
         if (route === '/articles/') {
