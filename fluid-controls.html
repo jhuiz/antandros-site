@@ -4,11 +4,11 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Spacecraft Valve Development | Aeterna Sidera</title>
-  <meta name="description" content="Aeterna Sidera’s approach to spacecraft valve design, including actuation loads, holding power, shutoff, and verification." />
+  <meta name="description" content="How Aeterna Sidera designs spacecraft valves and plans to fabricate, assemble, and bench-test them in-house." />
   <meta name="robots" content="index,follow,max-image-preview:large" />
   <meta name="theme-color" content="#07131f" />
   <meta property="og:title" content="Spacecraft Valve Development | Aeterna Sidera" />
-  <meta property="og:description" content="Aeterna Sidera’s approach to spacecraft valve design, including actuation loads, holding power, shutoff, and verification." />
+  <meta property="og:description" content="How Aeterna Sidera designs spacecraft valves and plans to fabricate, assemble, and bench-test them in-house." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Aeterna Sidera Inc." />
   <meta property="og:url" content="https://aeternasidera.com/fluid-controls.html" />
@@ -19,7 +19,7 @@
   <meta property="og:image:alt" content="Aeterna Sidera — valves and fluid controls for spacecraft" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Spacecraft Valve Development | Aeterna Sidera" />
-  <meta name="twitter:description" content="Aeterna Sidera’s approach to spacecraft valve design, including actuation loads, holding power, shutoff, and verification." />
+  <meta name="twitter:description" content="How Aeterna Sidera designs spacecraft valves and plans to fabricate, assemble, and bench-test them in-house." />
   <meta name="twitter:image" content="https://aeternasidera.com/assets/og-valves.png" />
   <meta name="twitter:image:alt" content="Aeterna Sidera — valves and fluid controls for spacecraft" />
   <link rel="canonical" href="https://aeternasidera.com/fluid-controls.html" />
@@ -51,7 +51,7 @@
       <div class="shell hero-grid">
         <div class="hero-copy">
           <h1>Spacecraft valve development</h1>
-          <p class="hero-lede">We select seat diameter and lift for the required flow, then size the solenoid for the resulting stroke and pressure loads.</p>
+          <p class="hero-lede">We size the flow path for the required capacity and the solenoid for both opening and sustained operation. On long holds, the power available to an energized coil can govern actuator size.</p>
         </div>
       </div>
     </section>
@@ -62,8 +62,26 @@
           <h2>Operating envelope</h2>
         </div>
         <div class="section-copy">
-          <p>We evaluate opening force across the specified differential-pressure range and holding power at the hot winding temperature. For fail-closed designs, we assess closure time from power cutoff to stable seating.</p>
-          <p>Our verification plans specify the fluid, pressures, and temperatures for flow and seat-leakage measurements, along with the number of operating cycles before each check.</p>
+          <p>We evaluate whether the valve can open against the specified pressure differential, how much power it draws to stay open, and how winding temperature affects both. For fail-closed designs, we track motion from power loss until the valve stays seated.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-muted" id="fabrication" aria-labelledby="fabrication-title">
+      <div class="shell section-grid">
+        <h2 id="fabrication-title">Fabrication and assembly</h2>
+        <div class="section-copy">
+          <p>We will machine valve bodies and actuator components, wind the coils, and assemble development units in-house. Assembly inspection will cover seat alignment, valve travel, and the gap between the armature and pole. Seat alignment matters for leakage. The pole gap affects how much magnetic force is available at a given current.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="testing" aria-labelledby="testing-title">
+      <div class="shell section-grid">
+        <h2 id="testing-title">In-house testing</h2>
+        <div class="section-copy">
+          <p>On the bench, we will measure flow against pressure drop, electrical power during opening and hold, and shutoff time after power loss. We will check leakage across the closed seat and through the external pressure boundary before and after cycling.</p>
+          <p>Each test record will identify the assembly, fluid, inlet and outlet pressures, temperature, and cycle count so integrators can compare results with their own operating conditions.</p>
         </div>
       </div>
     </section>
