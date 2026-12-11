@@ -4,7 +4,7 @@ Public GitHub Pages site for Aeterna Sidera Inc.
 
 ## Current public posture
 
-The site presents Aeterna Sidera’s development of valves and fluid controls for spacecraft. The first valve application is being selected. Public pages invite engineers and sourcing teams to share their experience with availability, qualification, and delivery. Keep educational examples distinct from company hardware results.
+The site presents Aeterna Sidera’s development of valves and fluid controls for spacecraft. Public product copy describes the in-house design of valve bodies and electromagnetic actuators. Public pages invite engineers and sourcing teams to share their experience with availability, qualification, and delivery. Keep educational examples distinct from company hardware results.
 
 Public copy must not disclose internal tasks, gate criteria, schedules, or unannounced long-term product concepts. It must not disclose or imply a selected detailed architecture, propellant pair, design point, predicted performance, hardware result, funding term, customer commitment, qualification, compliance, or flight authority.
 
@@ -12,7 +12,7 @@ Public copy must not disclose internal tasks, gate criteria, schedules, or unann
 
 - `index.html` — concise company purpose, program links, founder background, and contact
 - `propulsion.html` — retired address redirecting to the homepage
-- `fluid-controls.html` — application selection, intended evidence for integrators, and email contact
+- `fluid-controls.html` — design approach, operating envelope, verification planning, and email contact
 - `articles/index.html` — technical series index
 - `articles/why-spacecraft-need-maneuverability.html` — Article 1 with sources and original phasing illustration
 - `articles/why-orbits-change.html` — Article 2 with public sources, an orbital reference frame, Sun-synchronous precession and GEO longitude illustrations
