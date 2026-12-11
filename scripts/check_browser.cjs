@@ -311,7 +311,8 @@ async function captureArticleSeven(page, directory, width, suffix = '') {
         assert.equal(await page.locator('.site-nav a:visible').count(), 4, `Hidden navigation at ${width}: ${route}`);
         assert.equal(await page.getByRole('navigation').getByRole('link', { name: valveLinkLabel }).getAttribute('href'), '/fluid-controls.html');
         if (route === '/') {
-          assert.equal(await page.locator('h1').textContent(), 'Valves and fluid controls for spacecraft');
+          assert.equal(await page.locator('h1').textContent(), 'Solenoid valves for spacecraft');
+          assert.match(await page.getByRole('link', { name: 'Contact engineering' }).getAttribute('href'), /^mailto:hello@aeternasidera\.com/);
           const portrait = page.locator('.founder-portrait img');
           await portrait.scrollIntoViewIfNeeded();
           await portrait.evaluate(img => img.decode());
@@ -872,7 +873,7 @@ async function captureArticleSeven(page, directory, width, suffix = '') {
     }
     await noJs.close();
     await page.goto(origin + '/');
-    await page.getByRole('link', { name: 'Explore our valve development' }).click();
+    await page.getByRole('navigation').getByRole('link', { name: 'Valve development' }).click();
     assert.equal(new URL(page.url()).pathname, '/fluid-controls.html');
     assert.equal(new URL(page.url()).hash, '');
     await page.goto(origin + '/propulsion.html');
@@ -882,7 +883,7 @@ async function captureArticleSeven(page, directory, width, suffix = '') {
     assert.deepEqual(articleFiveExternal, [], 'Article 5 made external network requests');
     assert.deepEqual(articleSixExternal, [], 'Article 6 made external network requests');
     assert.deepEqual(articleSevenExternal, [], 'Article 7 made external network requests');
-    console.log('PASS: 40 responsive page checks, metadata, seven article index cards, homepage artwork and portrait, navigation, favicon rendering, keyboard entry, phasing, thirteen native display equations, five orbital figures, two responsive resource charts with independent numerical checks, precession quarters, shared GEO states, coast controls and invariants, apsis physics, three architecture-map states and keyboard control, static operating timeline, two static hardware figures with force/clearance MathML, two readiness figures with independently checked measurement geometry and mobile evidence table, two additional widths each for Articles 6/7, reduced motion, no-JS fallbacks, no Article 4/5/6/7 external requests, and no browser errors');
+    console.log('PASS: 40 responsive page checks, metadata, seven article index cards, homepage contact and portrait, navigation, favicon rendering, keyboard entry, phasing, thirteen native display equations, five orbital figures, two responsive resource charts with independent numerical checks, precession quarters, shared GEO states, coast controls and invariants, apsis physics, three architecture-map states and keyboard control, static operating timeline, two static hardware figures with force/clearance MathML, two readiness figures with independently checked measurement geometry and mobile evidence table, two additional widths each for Articles 6/7, reduced motion, no-JS fallbacks, no Article 4/5/6/7 external requests, and no browser errors');
   } finally {
     if (browser) await browser.close();
     if (server.listening) await new Promise(resolve => server.close(resolve));
