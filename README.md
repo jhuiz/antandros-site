@@ -4,24 +4,15 @@ Public GitHub Pages site for Aeterna Sidera Inc.
 
 ## Current public posture
 
-The site presents Aeterna Sidera's chemical-propulsion program and developing fluid-controls product line. The central public message is propulsion for spacecraft with more work to do: servicing, orbital logistics, and repeated maneuvering over extended operating lives. Both programs remain in development; evaluation valve hardware is not yet available. The intended propulsion offering includes multiple-thruster system configurations, rather than one fixed thruster package. Standalone-thruster sales remain uncommitted. Keep the homepage and propulsion page concise; detailed educational material belongs in technical articles, not a generic development roadmap.
-
-Public copy may describe:
-
-- the intended system offering, without promising universal customization or supported configurations;
-- repeated maneuvering, extended operating life, precision, and reliability as objectives rather than demonstrated capabilities;
-- the current design-and-analysis stage before prototype fabrication and testing;
-- the founder's background;
-- the intended independent fluid-control component offering and optional integration accessories, explicitly as development intentions; and
-- sourced educational articles, with illustrative models distinguished from Aeterna hardware results.
+The site presents Aeterna Sidera’s development of valves and fluid controls for spacecraft. Public product copy describes valve design, pressure and flow, and plans for in-house fabrication, serialized build records, and acceptance testing. Refer to data sheets, lead times, and production rates as released capabilities only when supported for the configuration and order quantity. Public pages invite engineers and sourcing teams to share their experience with availability, qualification, and delivery. Keep educational examples distinct from company hardware results.
 
 Public copy must not disclose internal tasks, gate criteria, schedules, or unannounced long-term product concepts. It must not disclose or imply a selected detailed architecture, propellant pair, design point, predicted performance, hardware result, funding term, customer commitment, qualification, compliance, or flight authority.
 
 ## Structure
 
 - `index.html` — concise company purpose, program links, founder background, and contact
-- `propulsion.html` — intended applications, system offering, development status, and contact
-- `fluid-controls.html` — in-house valve development for Aeterna propulsion and independent supply, intended evaluation offering, and contact
+- `propulsion.html` — retired address redirecting to the homepage
+- `fluid-controls.html` — design approach, fabrication and assembly plans, in-house test plans, and email contact
 - `articles/index.html` — technical series index
 - `articles/why-spacecraft-need-maneuverability.html` — Article 1 with sources and original phasing illustration
 - `articles/why-orbits-change.html` — Article 2 with public sources, an orbital reference frame, Sun-synchronous precession and GEO longitude illustrations
@@ -44,9 +35,8 @@ Public copy must not disclose internal tasks, gate criteria, schedules, or unann
 - `script.js` — current-year footer update
 - `assets/aeterna-sidera-mark.png` — approved wordmark-free company mark used in the header and footer
 - `assets/jesus-huizar-portrait.png` — retained founder-supplied photograph, copied without retouching or cropping; the site serves a proportionally resized 560-pixel WebP derivative for its 280-pixel display
-- `assets/orbital-operations-concept.png` — retained AI-generated conceptual illustration; the site serves a full-resolution WebP derivative as the hero background, with responsive cropping and a contrast overlay; not a depiction of Aeterna hardware or a calculated trajectory
 - `favicon.ico`, `assets/favicon.svg`, and `assets/favicon.png` — format exports of the approved company mark; regenerate with `node scripts/generate_favicons.cjs` (requires Sharp). The SVG embeds the original mark so it does not depend on external image loading. Versioned icon links refresh the prior browser icon.
-- `assets/og-card.svg` — editable social-card source referencing the approved company mark; `assets/og-card.png` — served social card
+- `assets/og-valves.svg` and `assets/og-valves.png` — social card for the company and valve pages. The article index and seven articles share the Mission to Hardware series card, `assets/og-mission-to-hardware.png`.
 - `scripts/prepare_images.cjs` — reproducibly creates the WebP derivatives and social-card PNG from retained sources (requires Sharp; no network access)
 - `CNAME` — current GitHub Pages custom domain
 

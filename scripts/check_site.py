@@ -122,7 +122,7 @@ articles = [
     "articles/turning-propulsion-architecture-into-dependable-hardware.html",
     "articles/establishing-readiness-for-customer-use.html",
 ]
-primary = ["index.html", "propulsion.html", "fluid-controls.html", "articles/index.html", *articles]
+primary = ["index.html", "fluid-controls.html", "articles/index.html", *articles]
 canonical_urls = {name: "https://aeternasidera.com/" + ("" if name == "index.html" else name.replace("articles/index.html", "articles/")) for name in primary}
 for name in primary:
     page = pages[(ROOT / name).resolve()]
@@ -135,22 +135,29 @@ for name in primary:
     for key in ["description", "og:title", "og:description", "og:image", "og:image:alt"]:
         assert len(page.metadata.get(key, [])) == 1 and page.metadata[key][0], f"{name}: missing or duplicate {key}"
     article_page = name.startswith("articles/")
-    card = "og-mission-to-hardware.png" if article_page else "og-card.png"
+    card = "og-mission-to-hardware.png" if article_page else "og-valves.png"
     for key in ("og:image", "twitter:image"):
         assert page.metadata.get(key) == [f"https://aeternasidera.com/assets/{card}"], f"{name}: incorrect {key}"
     if article_page:
         for key in ("og:image:alt", "twitter:image:alt"):
             assert page.metadata.get(key) == ["Mission to Hardware · Technical Articles by Aeterna Sidera"], f"{name}: incorrect {key}"
     assert "main" in page.ids, f"{name}: skip-link target missing"
-    assert "/propulsion.html" in page.links, f"{name}: dedicated propulsion link missing"
+    assert "/fluid-controls.html" in page.links, f"{name}: valve development link missing"
+    assert "/propulsion.html" not in page.links, f"{name}: retired propulsion link"
     assert "/#program" not in page.links, f"{name}: obsolete propulsion navigation"
     assert "/assets/favicon.svg?v=aeterna-mark-1" in page.links, f"{name}: current favicon link missing"
 
-for name in ["index.html", "propulsion.html", "fluid-controls.html"]:
+for name in ["index.html", "fluid-controls.html"]:
     assert not re.search(r"\b(?:1|20)\s*N(?:\b|-class)", (ROOT / name).read_text()), f"{name}: public thrust-class claim"
+
+retired = pages[(ROOT / "propulsion.html").resolve()]
+assert retired.metadata["robots"] == ["noindex,follow"] and retired.canonical == [canonical_urls["index.html"]]
+assert any(tag == "meta" and attrs.get("http-equiv") == "refresh" and attrs.get("content") == "0; url=/"
+           for tag, attrs in retired.elements), "missing legacy program redirect"
 
 index_cards = pages[(ROOT / "articles/index.html").resolve()].article_cards
 assert len(index_cards) == len(articles), "article index card count differs from published articles"
+assert [card["links"][0] for card in index_cards] == ["/" + name for name in articles], "published article order changed"
 for name in articles:
     article = pages[(ROOT / name).resolve()]
     metadata = [item for item in article.scripts if item.get("@type") == "Article"]
@@ -404,7 +411,7 @@ assert (ROOT / "CNAME").read_text().strip() == "aeternasidera.com", "deployment 
 # Keep source PNGs, but do not serve their full download cost on the homepage.
 homepage = pages[(ROOT / "index.html").resolve()]
 image_bytes = 0
-for name in ["orbital-operations-concept", "jesus-huizar-portrait"]:
+for name in ["jesus-huizar-portrait"]:
     derivative = f"/assets/{name}.webp"
     assert derivative in homepage.links, f"homepage missing optimized {name}"
     assert f"/assets/{name}.png" not in homepage.links, f"homepage loads source PNG {name}"
