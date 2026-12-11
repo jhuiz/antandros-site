@@ -134,7 +134,13 @@ for name in primary:
     assert page.metadata.get("og:type") == ["article" if name in articles else "website"], f"{name}: incorrect Open Graph type"
     for key in ["description", "og:title", "og:description", "og:image", "og:image:alt"]:
         assert len(page.metadata.get(key, [])) == 1 and page.metadata[key][0], f"{name}: missing or duplicate {key}"
-    assert page.metadata["og:image"] == ["https://aeternasidera.com/assets/og-card.png"], f"{name}: incorrect social preview"
+    article_page = name.startswith("articles/")
+    card = "og-mission-to-hardware.png" if article_page else "og-card.png"
+    for key in ("og:image", "twitter:image"):
+        assert page.metadata.get(key) == [f"https://aeternasidera.com/assets/{card}"], f"{name}: incorrect {key}"
+    if article_page:
+        for key in ("og:image:alt", "twitter:image:alt"):
+            assert page.metadata.get(key) == ["Mission to Hardware · Technical Articles by Aeterna Sidera"], f"{name}: incorrect {key}"
     assert "main" in page.ids, f"{name}: skip-link target missing"
     assert "/propulsion.html" in page.links, f"{name}: dedicated propulsion link missing"
     assert "/#program" not in page.links, f"{name}: obsolete propulsion navigation"
