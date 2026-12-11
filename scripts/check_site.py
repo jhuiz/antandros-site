@@ -135,8 +135,12 @@ for name in primary:
     for key in ["description", "og:title", "og:description", "og:image", "og:image:alt"]:
         assert len(page.metadata.get(key, [])) == 1 and page.metadata[key][0], f"{name}: missing or duplicate {key}"
     article_page = name.startswith("articles/")
-    card = "og-card" if article_page else "og-valves"
-    assert page.metadata["og:image"] == [f"https://aeternasidera.com/assets/{card}.png"], f"{name}: incorrect social preview"
+    card = "og-card.png?v=mission-to-hardware" if article_page else "og-valves.png"
+    for key in ("og:image", "twitter:image"):
+        assert page.metadata.get(key) == [f"https://aeternasidera.com/assets/{card}"], f"{name}: incorrect {key}"
+    if article_page:
+        for key in ("og:image:alt", "twitter:image:alt"):
+            assert page.metadata.get(key) == ["Mission to Hardware · Technical Articles by Aeterna Sidera"], f"{name}: incorrect {key}"
     assert "main" in page.ids, f"{name}: skip-link target missing"
     assert "/fluid-controls.html" in page.links, f"{name}: valve development link missing"
     assert "/propulsion.html" not in page.links, f"{name}: retired propulsion link"

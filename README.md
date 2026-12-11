@@ -36,7 +36,7 @@ Public copy must not disclose internal tasks, gate criteria, schedules, or unann
 - `assets/aeterna-sidera-mark.png` — approved wordmark-free company mark used in the header and footer
 - `assets/jesus-huizar-portrait.png` — retained founder-supplied photograph, copied without retouching or cropping; the site serves a proportionally resized 560-pixel WebP derivative for its 280-pixel display
 - `favicon.ico`, `assets/favicon.svg`, and `assets/favicon.png` — format exports of the approved company mark; regenerate with `node scripts/generate_favicons.cjs` (requires Sharp). The SVG embeds the original mark so it does not depend on external image loading. Versioned icon links refresh the prior browser icon.
-- `assets/og-valves.svg` and `assets/og-valves.png` — social card for the company and valve pages. The published articles use the original `assets/og-card.png`.
+- `assets/og-valves.svg` and `assets/og-valves.png` — social card for the company and valve pages. The article index and seven articles share the Mission to Hardware series card, `assets/og-card.png`.
 - `scripts/prepare_images.cjs` — reproducibly creates the WebP derivatives and social-card PNG from retained sources (requires Sharp; no network access)
 - `CNAME` — current GitHub Pages custom domain
 
