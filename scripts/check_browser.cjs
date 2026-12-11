@@ -306,10 +306,8 @@ async function captureArticleSeven(page, directory, width, suffix = '') {
         assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), canonical);
         assert.equal(await page.locator('meta[property="og:url"]').getAttribute('content'), canonical);
         assert(!/\b(?:noindex|nofollow|none)\b/i.test(await page.locator('meta[name="robots"]').getAttribute('content')), `Not indexable: ${route}`);
-        const articlePage = route.startsWith('/articles/');
-        const valveLinkLabel = articlePage ? 'Fluid controls' : 'Valve development';
         assert.equal(await page.locator('.site-nav a:visible').count(), 4, `Hidden navigation at ${width}: ${route}`);
-        assert.equal(await page.getByRole('navigation').getByRole('link', { name: valveLinkLabel }).getAttribute('href'), '/fluid-controls.html');
+        assert.equal(await page.getByRole('navigation').getByRole('link', { name: 'Valves', exact: true }).getAttribute('href'), '/fluid-controls.html');
         if (route === '/') {
           assert.equal(await page.locator('h1').textContent(), 'Solenoid valves for spacecraft');
           assert.match(await page.getByRole('link', { name: 'Contact engineering' }).getAttribute('href'), /^mailto:hello@aeternasidera\.com/);
@@ -320,7 +318,7 @@ async function captureArticleSeven(page, directory, width, suffix = '') {
           await page.evaluate(() => scrollTo(0, 0));
         }
         if (route === '/fluid-controls.html') {
-          assert.equal(await page.locator('.site-nav [aria-current="page"]').textContent(), 'Valve development');
+          assert.equal(await page.locator('.site-nav [aria-current="page"]').textContent(), 'Valves');
           assert.equal(await page.getByRole('heading', { name: 'Operating envelope', exact: true }).count(), 1);
           assert.equal(await page.locator('.hero#product-direction').count(), 1);
         }
@@ -873,7 +871,7 @@ async function captureArticleSeven(page, directory, width, suffix = '') {
     }
     await noJs.close();
     await page.goto(origin + '/');
-    await page.getByRole('navigation').getByRole('link', { name: 'Valve development' }).click();
+    await page.getByRole('navigation').getByRole('link', { name: 'Valves', exact: true }).click();
     assert.equal(new URL(page.url()).pathname, '/fluid-controls.html');
     assert.equal(new URL(page.url()).hash, '');
     await page.goto(origin + '/propulsion.html');
